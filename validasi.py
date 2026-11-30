@@ -1,6 +1,4 @@
-
 from InquirerPy import inquirer
-
 
 def input_angka(pesan, minimum, maksimum):
     while True:
@@ -40,3 +38,22 @@ def input_password(pesan="Password: "):
             print("Password minimal 4 karakter!")
         else:
             return pw
+
+def input_uang(pesan):
+    while True:
+        try:
+            nilai = float(inquirer.text(message=pesan).execute().strip())
+            if nilai <= 0:
+                print("Nominal harus lebih dari 0!")
+            else:
+                return nilai
+        except ValueError:
+            print("Input harus berupa angka!")
+
+
+def input_kode(pesan, sumber):
+    kode = inquirer.text(message=pesan).execute().strip().upper()
+    if kode not in sumber:
+        print("Kode tidak ditemukan!")
+        return None
+    return kode
