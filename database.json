@@ -1,0 +1,54 @@
+{
+    "admin": {
+        "username": "admin",
+        "password": "admin123"
+    },
+    "pasien": {
+        "P001": {
+            "nama": "Ilyas",
+            "umur": 12,
+            "keluhan": "sakit hati",
+            "username": "ilyasa",
+            "password": "1234"
+        },
+        "P002": {
+            "nama": "Ilyasaa",
+            "umur": 19,
+            "keluhan": "sakit",
+            "username": "ilyas",
+            "password": "1234"
+        }
+    },
+    "dokter": {
+        "D1": {
+            "nama": "dr. Sari",
+            "spesialis": "Umum",
+            "hari": [
+                "Senin",
+                "Rabu",
+                "Jumat"
+            ],
+            "tarif": 50000
+        },
+        "D2": {
+            "nama": "dr. Andi",
+            "spesialis": "Gigi",
+            "hari": [
+                "Selasa",
+                "Kamis"
+            ],
+            "tarif": 75000
+        },
+        "D3": {
+            "nama": "dr. Rina",
+            "spesialis": "Anak",
+            "hari": [
+                "Senin",
+                "Kamis",
+                "Sabtu"
+            ],
+            "tarif": 60000
+        }
+    },
+    "pemeriksaan": []
+}
