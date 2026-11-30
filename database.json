@@ -4,13 +4,6 @@
         "password": "admin123"
     },
     "pasien": {
-        "P001": {
-            "nama": "Ilyas",
-            "umur": 12,
-            "keluhan": "sakit hati",
-            "username": "ilyasa",
-            "password": "1234"
-        },
         "P002": {
             "nama": "Ilyasaa",
             "umur": 19,
@@ -60,23 +53,13 @@
     "pemeriksaan": [
         {
             "id": "PM001",
-            "kode_pasien": "P001",
-            "kode_dokter": "D1",
-            "hari": "Senin",
-            "biaya": 50000,
+            "kode_pasien": "P003",
+            "kode_dokter": "D3",
+            "hari": "Kamis",
+            "biaya": 60000,
             "diskon": 0,
-            "total": 50000,
+            "total": 60000,
             "lunas": true
-        },
-        {
-            "id": "PM002",
-            "kode_pasien": "P001",
-            "kode_dokter": "D1",
-            "hari": "Senin",
-            "biaya": 50000,
-            "diskon": 0,
-            "total": 50000,
-            "lunas": false
         }
     ]
 }

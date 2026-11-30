@@ -1,5 +1,6 @@
 from InquirerPy import inquirer
 
+
 def input_angka(pesan, minimum, maksimum):
     while True:
         try:
@@ -40,6 +41,7 @@ def input_password(pesan="Password: "):
             return pw
 
 def input_uang(pesan):
+    """Nominal uang lebih dari 0."""
     while True:
         try:
             nilai = float(inquirer.text(message=pesan).execute().strip())
@@ -52,6 +54,7 @@ def input_uang(pesan):
 
 
 def input_kode(pesan, sumber):
+    """Kode harus ada di dictionary 'sumber'. Mengembalikan None jika tidak ada."""
     kode = inquirer.text(message=pesan).execute().strip().upper()
     if kode not in sumber:
         print("Kode tidak ditemukan!")
