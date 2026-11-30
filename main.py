@@ -1,29 +1,47 @@
-import os
+
 from InquirerPy import inquirer
 from InquirerPy.base.control import Choice
-from InquirerPy.separator import Separator
+
+from auth import login_admin, login_user, registrasi
 
 baris = "=" * 60
+
+
+def jeda():
+    input("\nTekan Enter untuk lanjut...")
+
+
 def menu_utama():
     while True:
-        print (baris)
-        print ("Clinic Management System")
+        print(baris)
+        print("Clinic Management System")
 
         pilihan = inquirer.select(
-            massage= "Pilihan yang tersedia: ",
-            choices= [
-                Choice(value = 1, name = "[1].Login sebagai admin"),
-                Choice(value = 2, name = "[2].Login sebagai user"),
-                Choice(value = 3, name = "[3].Registrasi"),feat
-                Choice(value = 4, name = "[4].Exit")
+            message="Pilihan yang tersedia: ",
+            choices=[
+                Choice(value=1, name="[1].Login sebagai admin"),
+                Choice(value=2, name="[2].Login sebagai user"),
+                Choice(value=3, name="[3].Registrasi"),
+                Choice(value=4, name="[4].Exit"),
             ]
         ).execute()
 
         if pilihan == 1:
-            
+            if login_admin():
+                print("(Menu admin belum tersedia.)")
+            jeda()
         elif pilihan == 2:
-            
+            kode_pasien = login_user()
+            if kode_pasien is not None:
+                print("(Menu user belum tersedia.)")
+            jeda()
         elif pilihan == 3:
-
+            registrasi()
+            jeda()
         elif pilihan == 4:
-            exit()
+            print("Terima kasih telah menggunakan program ini.")
+            break
+
+
+if __name__ == "__main__":
+    menu_utama()
