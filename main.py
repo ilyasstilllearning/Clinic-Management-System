@@ -4,6 +4,7 @@ import os
 
 from auth import login_admin, login_user, registrasi
 from admin import menu_admin
+from user import menuUser
 
 baris = "=" * 60
 
@@ -36,8 +37,9 @@ def menu_utama():
         elif pilihan == 2:
             kode_pasien = login_user()
             if kode_pasien is not None:
-                print("(Menu user belum tersedia.)")
-            jeda()
+                menuUser(kode_pasien)
+            else:
+                jeda()
         elif pilihan == 3:
             registrasi()
             jeda()
