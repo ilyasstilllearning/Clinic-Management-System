@@ -1,35 +1,43 @@
+from InquirerPy import inquirer
+from InquirerPy.base.control import Choice
+import os
 
-from tampilan import bersihkan, jeda, judul, pilih_menu
-from pasien import kelola_pasien
-from dokter import lihat_dokter
-from pemeriksaan import buat_pemeriksaan_admin, lihat_pemeriksaan, bayar_pemeriksaan
-from laporan import laporan_klinik
+from kelola import (kelola_pasien, lihat_dokter, buat_pemeriksaan,
+                    lihat_pemeriksaan, bayar_pemeriksaan, laporan_klinik)
+
+baris = "=" * 60
 
 
 def menu_admin():
+    os.system("cls")
     while True:
-        bersihkan()
-        judul("MENU ADMIN")
-        pilihan = pilih_menu("Pilih menu:", [
-            (1, "[1].Kelola pasien"), (2, "[2].Lihat dokter & jadwal"),
-            (3, "[3].Buat pemeriksaan"), (4, "[4].Daftar pemeriksaan"),
-            (5, "[5].Pembayaran"), (6, "[6].Laporan klinik"),
-            None, (0, "[0].Logout"),
-        ])
-        if pilihan == 0:
-            return
+        print(baris)
+        print("Menu Admin")
+
+        pilihan = inquirer.select(
+            message="Pilihan yang tersedia: ",
+            choices=[
+                Choice(value=1, name="[1].Kelola pasien"),
+                Choice(value=2, name="[2].Lihat dokter & jadwal"),
+                Choice(value=3, name="[3].Buat pemeriksaan"),
+                Choice(value=4, name="[4].Daftar pemeriksaan"),
+                Choice(value=5, name="[5].Pembayaran"),
+                Choice(value=6, name="[6].Laporan klinik"),
+                Choice(value=7, name="[7].Logout"),
+            ]
+        ).execute()
+
         if pilihan == 1:
             kelola_pasien()
-            continue
-        bersihkan()
-        if pilihan == 2:
+        elif pilihan == 2:
             lihat_dokter()
         elif pilihan == 3:
-            buat_pemeriksaan_admin()
+            buat_pemeriksaan()
         elif pilihan == 4:
             lihat_pemeriksaan()
         elif pilihan == 5:
             bayar_pemeriksaan()
         elif pilihan == 6:
             laporan_klinik()
-        jeda()
+        elif pilihan == 7:
+            break
