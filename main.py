@@ -1,8 +1,9 @@
-
 from InquirerPy import inquirer
 from InquirerPy.base.control import Choice
+import os
 
 from auth import login_admin, login_user, registrasi
+from admin import menu_admin
 
 baris = "=" * 60
 
@@ -12,6 +13,7 @@ def jeda():
 
 
 def menu_utama():
+    os.system('cls')
     while True:
         print(baris)
         print("Clinic Management System")
@@ -28,8 +30,9 @@ def menu_utama():
 
         if pilihan == 1:
             if login_admin():
-                print("(Menu admin belum tersedia.)")
-            jeda()
+                menu_admin()
+            else:
+                jeda()
         elif pilihan == 2:
             kode_pasien = login_user()
             if kode_pasien is not None:

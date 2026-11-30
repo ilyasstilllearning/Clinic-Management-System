@@ -8,8 +8,8 @@ FILE_DB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "database.jso
 def data_awal():
     return {
         "admin": {"username": "admin", "password": "admin123"},
-        "pasien": {},        # {"P001": {nama, umur, keluhan, username, password}}
-        "dokter": {          # hari praktik berupa tuple (data tetap)
+        "pasien": {},
+        "dokter": {
             "D1": {"nama": "dr. Sari", "spesialis": "Umum",
                    "hari": ("Senin", "Rabu", "Jumat"), "tarif": 50000},
             "D2": {"nama": "dr. Andi", "spesialis": "Gigi",
@@ -17,13 +17,11 @@ def data_awal():
             "D3": {"nama": "dr. Rina", "spesialis": "Anak",
                    "hari": ("Senin", "Kamis", "Sabtu"), "tarif": 60000},
         },
-        "pemeriksaan": [],   # list of dict
+        "pemeriksaan": [],
     }
 
 
 def simpan_data(data):
-    """Tulis ke file sementara dulu, baru ditukar, agar file tidak rusak
-    jika program mati di tengah penulisan."""
     sementara = FILE_DB + ".tmp"
     with open(sementara, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=4, ensure_ascii=False)
