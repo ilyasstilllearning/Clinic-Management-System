@@ -1,12 +1,10 @@
 # Menu dan fitur untuk pasien (user).
-from InquirerPy import inquirer
-from InquirerPy.base.control import Choice
-
 from data import db, simpan_data, tambah_pemeriksaan, hitung_tagihan
-from validasi import input_kode, input_password, cek_pemeriksaan
+from validasi import (input_kode, input_password, baca_password, tampilkan_menu,
+                      pilih_opsi, konfirmasi, cek_pemeriksaan)
 from kelola import (tampil_dokter, tampil_tabel_pemeriksaan, lihat_dokter,
                     proses_pembayaran, tampil_rincian)
-from tampilan import baris, judul, rp, bersihkan
+from tampilan import judul, rp, bersihkan
 
 
 def daftar_periksa(kode_pasien):
@@ -21,10 +19,8 @@ def daftar_periksa(kode_pasien):
         return
     dokter = db["dokter"][kode_dokter]
 
-    hari = inquirer.select(
-        message="Pilih hari praktik: ",
-        choices=dokter["hari"]
-    ).execute()
+    nomor = pilih_opsi("Pilih hari praktik:", dokter["hari"])
+    hari = dokter["hari"][nomor - 1]
 
     masalah = cek_pemeriksaan(db, kode_pasien, kode_dokter, hari)
     if masalah:
@@ -33,11 +29,8 @@ def daftar_periksa(kode_pasien):
         return
 
     biaya, diskon, total = hitung_tagihan(pasien["umur"], dokter["tarif"])
-    yakin = inquirer.confirm(
-        message=f"Daftar ke {dokter['nama']} hari {hari} dengan total {rp(total)}?",
-        default=True
-    ).execute()
-    if not yakin:
+    if not konfirmasi(f"Daftar ke {dokter['nama']} hari {hari} dengan total {rp(total)}?",
+                      default=True):
         print("Pendaftaran dibatalkan.")
         return
 
@@ -68,8 +61,7 @@ def riwayat_pembayaran(kode_pasien):
         print("Semua tagihan kamu sudah lunas.")
         return
 
-    mau_bayar = inquirer.confirm(message="Mau bayar tagihan sekarang?", default=False).execute()
-    if not mau_bayar:
+    if not konfirmasi("Mau bayar tagihan sekarang?", default=False):
         return
 
     id_pm = input_kode("ID pemeriksaan yang dibayar: ", belum)
@@ -86,7 +78,7 @@ def ubah_password(kode_pasien):
     # Konfirmasi password lama (maksimal 3 kali)
     benar = False
     for percobaan in range(1, 4):
-        lama = inquirer.secret(message="Password lama: ").execute()
+        lama = baca_password("Password lama: ")
         if lama == pasien["password"]:
             benar = True
             break
@@ -102,7 +94,7 @@ def ubah_password(kode_pasien):
         baru = input_password("Password baru: ", pasien["username"])
         if baru == lama:
             print("Password baru tidak boleh sama dengan yang lama!")
-        elif baru != inquirer.secret(message="Ulangi password: ").execute():
+        elif baru != baca_password("Ulangi password: "):
             print("Password tidak sama, ulangi!")
         else:
             break
@@ -115,19 +107,9 @@ def ubah_password(kode_pasien):
 def menu_user(kode_pasien):
     bersihkan()
     while True:
-        print(baris)
-        print("Menu User")
-
-        pilihan = inquirer.select(
-            message="Pilihan yang tersedia: ",
-            choices=[
-                Choice(value=1, name="[1].Lihat dokter & jadwal"),
-                Choice(value=2, name="[2].Daftar periksa"),
-                Choice(value=3, name="[3].Riwayat & pembayaran"),
-                Choice(value=4, name="[4].Ubah password"),
-                Choice(value=5, name="[5].Logout"),
-            ]
-        ).execute()
+        pilihan = tampilkan_menu("Menu User", (
+            "Lihat dokter & jadwal", "Daftar periksa",
+            "Riwayat & pembayaran", "Ubah password", "Logout"))
 
         if pilihan == 1:
             lihat_dokter()

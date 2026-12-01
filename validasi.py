@@ -1,5 +1,7 @@
-# Semua fungsi input + pengecekan aturan.
-from InquirerPy import inquirer
+# Semua fungsi input (memakai input()) + validasi + pengecekan aturan.
+import getpass
+
+from tampilan import baris
 
 KUOTA_PER_HARI = 5
 MAKS_UANG = 100_000_000
@@ -23,7 +25,7 @@ def ke_angka(teks):
 def input_angka(pesan, minimum, maksimum):
     petunjuk = info("angka bulat", f"{minimum}-{maksimum}")
     while True:
-        teks = inquirer.text(message=pesan, instruction=petunjuk).execute().strip()
+        teks = input(f"{pesan}{petunjuk} ").strip()
         nilai = ke_angka(teks)
         if nilai is None:
             print("Input harus berupa angka bulat!")
@@ -37,7 +39,7 @@ def input_uang(pesan):
     batas = f"{MAKS_UANG:,}".replace(",", ".")
     petunjuk = info("angka bulat tanpa titik", f"1-{batas}")
     while True:
-        teks = inquirer.text(message=pesan, instruction=petunjuk).execute().strip()
+        teks = input(f"{pesan}{petunjuk} ").strip()
         nilai = ke_angka(teks)
         if nilai is None:
             print("Input harus berupa angka bulat!")
@@ -68,7 +70,7 @@ def input_teks(pesan, maks=30, mode=None, minimal=1, petunjuk=None):
         petunjuk = buat_petunjuk(maks, mode, minimal)
 
     while True:
-        teks = inquirer.text(message=pesan, instruction=petunjuk).execute().strip()
+        teks = input(f"{pesan}{petunjuk} ").strip()
         if teks == "":
             print("Input tidak boleh kosong!")
         elif len(teks) < minimal:
@@ -87,11 +89,16 @@ def input_teks(pesan, maks=30, mode=None, minimal=1, petunjuk=None):
             return teks
 
 
+def baca_password(pesan):
+    """Baca password tanpa menampilkan ketikan (getpass bawaan Python)."""
+    return getpass.getpass(pesan)
+
+
 def input_password(pesan="Password: ", username=""):
     petunjuk = info("minimal 8 karakter", "harus ada huruf", "harus ada angka",
                     "harus ada huruf besar", "tidak boleh ada spasi")
     while True:
-        pw = inquirer.secret(message=pesan, instruction=petunjuk).execute()
+        pw = baca_password(f"{pesan}{petunjuk} ")
 
         # Kumpulkan semua aturan yang dilanggar
         gagal = []
@@ -119,11 +126,45 @@ def input_kode(pesan, sumber, petunjuk=None):
     if petunjuk is None:
         contoh = list(sumber)[0] if sumber else ""
         petunjuk = info("pilih dari tabel", f"contoh: {contoh}")
-    kode = inquirer.text(message=pesan, instruction=petunjuk).execute().strip().upper()
+    kode = input(f"{pesan}{petunjuk} ").strip().upper()
     if kode not in sumber:
         print("Kode tidak ditemukan!")
         return None
     return kode
+
+
+def tampilkan_menu(nama_menu, opsi):
+    """Cetak menu bernomor dan kembalikan nomor yang dipilih (mulai dari 1)."""
+    print(baris)
+    print(nama_menu)
+    for nomor, teks in enumerate(opsi, start=1):
+        print(f"[{nomor}].{teks}")
+    return input_angka("Pilih menu ", 1, len(opsi))
+
+
+def pilih_opsi(pesan, daftar):
+    """Seperti menu kecil. Kembalikan nomor pilihan (mulai dari 1)."""
+    print(pesan)
+    for nomor, teks in enumerate(daftar, start=1):
+        print(f"  [{nomor}] {teks}")
+    return input_angka("Pilihan ", 1, len(daftar))
+
+
+def konfirmasi(pesan, default=False):
+    """Pertanyaan ya/tidak. Enter saja = jawaban default."""
+    if default:
+        petunjuk = "(Y/n)"
+    else:
+        petunjuk = "(y/N)"
+    while True:
+        jawab = input(f"{pesan} {petunjuk}: ").strip().lower()
+        if jawab == "":
+            return default
+        if jawab in ("y", "ya"):
+            return True
+        if jawab in ("n", "tidak"):
+            return False
+        print("Jawab dengan y atau n!")
 
 
 def cek_pemeriksaan(db, kode_pasien, kode_dokter, hari):

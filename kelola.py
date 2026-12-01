@@ -1,15 +1,10 @@
-# Fitur-fitur yang dipakai admin (dan sebagian dipakai user):
-# tabel, kelola pasien, pemeriksaan, pembayaran, laporan.
-from InquirerPy import inquirer
-from InquirerPy.base.control import Choice
-from rich.markup import escape
-from rich.table import Table
-
+# Fitur-fitur admin (sebagian dipakai user juga):
+# tabel, kelola pasien (CRUD, cari, urut), pemeriksaan, pembayaran, laporan.
 from data import db, simpan_data, tambah_pemeriksaan
-from validasi import (input_angka, input_teks, input_uang, input_kode,
-                      cek_pemeriksaan, punya_tagihan)
+from validasi import (input_angka, input_teks, input_uang, input_kode, tampilkan_menu,
+                      pilih_opsi, konfirmasi, cek_pemeriksaan, punya_tagihan)
 from auth import registrasi
-from tampilan import baris, console, judul, rp, bersihkan
+from tampilan import judul, rp, bersihkan, cetak_tabel
 
 
 # ---------------------------------------------------------------
@@ -18,47 +13,68 @@ from tampilan import baris, console, judul, rp, bersihkan
 
 def tampil_tabel_pasien(daftar):
     """daftar berisi pasangan (kode, data_pasien)."""
-    tabel = Table()
-    tabel.add_column("Kode")
-    tabel.add_column("Nama")
-    tabel.add_column("Umur", justify="right")
-    tabel.add_column("Keluhan")
-    tabel.add_column("Username")
+    data_tabel = []
     for kode, p in daftar:
-        # escape() supaya tanda [ ] di keluhan tidak dianggap format warna
-        tabel.add_row(kode, p["nama"], str(p["umur"]), escape(p["keluhan"]), p["username"])
-    console.print(tabel)
+        data_tabel.append((kode, p["nama"], p["umur"], p["keluhan"], p["username"]))
+    cetak_tabel(("Kode", "Nama", "Umur", "Keluhan", "Username"), data_tabel, kanan=(2,))
 
 
 def tampil_dokter():
-    tabel = Table()
-    tabel.add_column("Kode")
-    tabel.add_column("Nama")
-    tabel.add_column("Spesialis")
-    tabel.add_column("Hari Praktik")
-    tabel.add_column("Tarif", justify="right")
+    data_tabel = []
     for kode, d in db["dokter"].items():
-        tabel.add_row(kode, d["nama"], d["spesialis"], ", ".join(d["hari"]), rp(d["tarif"]))
-    console.print(tabel)
+        data_tabel.append((kode, d["nama"], d["spesialis"], ", ".join(d["hari"]), rp(d["tarif"])))
+    cetak_tabel(("Kode", "Nama", "Spesialis", "Hari Praktik", "Tarif"), data_tabel, kanan=(4,))
 
 
 def tampil_tabel_pemeriksaan(daftar):
-    tabel = Table()
-    tabel.add_column("ID")
-    tabel.add_column("Pasien")
-    tabel.add_column("Dokter")
-    tabel.add_column("Hari")
-    tabel.add_column("Total", justify="right")
-    tabel.add_column("Status")
+    data_tabel = []
     for pm in daftar:
         nama_pasien = db["pasien"][pm["kode_pasien"]]["nama"]
         nama_dokter = db["dokter"][pm["kode_dokter"]]["nama"]
         if pm["lunas"]:
-            status = "[green]LUNAS[/green]"
+            status = "LUNAS"
         else:
-            status = "[red]BELUM LUNAS[/red]"
-        tabel.add_row(pm["id"], nama_pasien, nama_dokter, pm["hari"], rp(pm["total"]), status)
-    console.print(tabel)
+            status = "BELUM LUNAS"
+        data_tabel.append((pm["id"], nama_pasien, nama_dokter, pm["hari"], rp(pm["total"]), status))
+    cetak_tabel(("ID", "Pasien", "Dokter", "Hari", "Total", "Status"), data_tabel, kanan=(4,))
+
+
+# ---------------------------------------------------------------
+# Algoritma sorting dan searching
+# ---------------------------------------------------------------
+
+def nilai_urut(item, atribut):
+    """Ambil nilai yang dipakai untuk membandingkan. item = (kode, data_pasien)."""
+    kode, pasien = item
+    if atribut == "kode":
+        return kode
+    if atribut == "nama":
+        return pasien["nama"].lower()
+    return pasien[atribut]            # misal "umur"
+
+
+def urutkan_pasien(daftar, atribut, menurun=False):
+    """SORTING: Bubble Sort. Bandingkan dua data bersebelahan, tukar jika urutannya salah,
+    ulangi sampai seluruh data terurut. Hasilnya list baru (data asli tidak berubah)."""
+    hasil = list(daftar)
+    n = len(hasil)
+    for i in range(n - 1):
+        for j in range(n - 1 - i):
+            a = nilai_urut(hasil[j], atribut)
+            b = nilai_urut(hasil[j + 1], atribut)
+            if (menurun and a < b) or (not menurun and a > b):
+                hasil[j], hasil[j + 1] = hasil[j + 1], hasil[j]
+    return hasil
+
+
+def cari_data_pasien(kunci):
+    """SEARCHING: Linear Search. Periksa pasien satu per satu dari awal sampai akhir.
+    Cocok jika kunci ada di nama, ada di keluhan, atau sama persis dengan kode."""
+    hasil = []
+    for kode, p in db["pasien"].items():
+        if kunci in p["nama"].lower() or kunci in p["keluhan"].lower() or kunci == kode.lower():
+            hasil.append((kode, p))
+    return hasil
 
 
 # ---------------------------------------------------------------
@@ -72,25 +88,17 @@ def tampil_pasien():
         print("Belum ada data pasien.")
         return
 
-    urutan = inquirer.select(
-        message="Urutkan berdasarkan: ",
-        choices=[
-            Choice(value=1, name="Nama (A-Z)"),
-            Choice(value=2, name="Umur (termuda)"),
-            Choice(value=3, name="Umur (tertua)"),
-            Choice(value=4, name="Kode"),
-        ]
-    ).execute()
-
+    nomor = pilih_opsi("Urutkan berdasarkan:",
+                       ("Nama (A-Z)", "Umur (termuda)", "Umur (tertua)", "Kode"))
     daftar = list(db["pasien"].items())
-    if urutan == 1:
-        daftar.sort(key=lambda x: x[1]["nama"].lower())
-    elif urutan == 2:
-        daftar.sort(key=lambda x: x[1]["umur"])
-    elif urutan == 3:
-        daftar.sort(key=lambda x: x[1]["umur"], reverse=True)
+    if nomor == 1:
+        daftar = urutkan_pasien(daftar, "nama")
+    elif nomor == 2:
+        daftar = urutkan_pasien(daftar, "umur")
+    elif nomor == 3:
+        daftar = urutkan_pasien(daftar, "umur", menurun=True)
     else:
-        daftar.sort(key=lambda x: x[0])
+        daftar = urutkan_pasien(daftar, "kode")
 
     print()
     tampil_tabel_pasien(daftar)
@@ -109,21 +117,12 @@ def ubah_pasien():
     if kode is None:
         return
 
-    bagian = inquirer.select(
-        message="Bagian yang diubah: ",
-        choices=[
-            Choice(value="nama", name="Nama"),
-            Choice(value="umur", name="Umur"),
-            Choice(value="keluhan", name="Keluhan"),
-            Choice(value=None, name="Batal"),
-        ]
-    ).execute()
-
-    if bagian == "nama":
+    nomor = pilih_opsi("Bagian yang diubah:", ("Nama", "Umur", "Keluhan", "Batal"))
+    if nomor == 1:
         db["pasien"][kode]["nama"] = input_teks("Nama baru    : ", mode="huruf", minimal=3)
-    elif bagian == "umur":
+    elif nomor == 2:
         db["pasien"][kode]["umur"] = input_angka("Umur baru    : ", 0, 120)
-    elif bagian == "keluhan":
+    elif nomor == 3:
         db["pasien"][kode]["keluhan"] = input_teks("Keluhan baru : ", maks=40, minimal=3)
     else:
         return
@@ -149,11 +148,7 @@ def hapus_pasien():
         return
 
     nama = db["pasien"][kode]["nama"]
-    yakin = inquirer.confirm(
-        message=f"Hapus {nama} beserta riwayat pemeriksaannya?",
-        default=False
-    ).execute()
-    if not yakin:
+    if not konfirmasi(f"Hapus {nama} beserta riwayat pemeriksaannya?", default=False):
         print("Penghapusan dibatalkan.")
         return
 
@@ -175,12 +170,9 @@ def cari_pasien():
         print("Belum ada data pasien.")
         return
 
-    kunci = input_teks("Kata kunci (nama/kode): ", maks=30,
-                       petunjuk="(sebagian nama, atau kode lengkap seperti P001)").lower()
-    hasil = []
-    for kode, p in db["pasien"].items():
-        if kunci in p["nama"].lower() or kunci == kode.lower():
-            hasil.append((kode, p))
+    kunci = input_teks("Kata kunci (nama/kode/keluhan): ", maks=30,
+                       petunjuk="(sebagian nama/keluhan, atau kode lengkap seperti P001) ").lower()
+    hasil = cari_data_pasien(kunci)
 
     print()
     if hasil:
@@ -192,20 +184,9 @@ def cari_pasien():
 def kelola_pasien():
     bersihkan()
     while True:
-        print(baris)
-        print("Kelola Pasien")
-
-        pilihan = inquirer.select(
-            message="Pilihan yang tersedia: ",
-            choices=[
-                Choice(value=1, name="[1].Tambah pasien"),
-                Choice(value=2, name="[2].Tampilkan pasien"),
-                Choice(value=3, name="[3].Ubah data pasien"),
-                Choice(value=4, name="[4].Hapus pasien"),
-                Choice(value=5, name="[5].Cari pasien"),
-                Choice(value=6, name="[6].Kembali"),
-            ]
-        ).execute()
+        pilihan = tampilkan_menu("Kelola Pasien", (
+            "Tambah pasien", "Tampilkan pasien", "Ubah data pasien",
+            "Hapus pasien", "Cari pasien", "Kembali"))
 
         if pilihan == 1:
             registrasi()
@@ -257,10 +238,9 @@ def buat_pemeriksaan():
     if kode_dokter is None:
         return
 
-    hari = inquirer.select(
-        message="Pilih hari praktik: ",
-        choices=db["dokter"][kode_dokter]["hari"]
-    ).execute()
+    daftar_hari = db["dokter"][kode_dokter]["hari"]
+    nomor = pilih_opsi("Pilih hari praktik:", daftar_hari)
+    hari = daftar_hari[nomor - 1]
 
     masalah = cek_pemeriksaan(db, kode_pasien, kode_dokter, hari)
     if masalah:
@@ -313,7 +293,7 @@ def bayar_pemeriksaan():
 
     tampil_tabel_pemeriksaan(belum.values())
     print()
-    id_pm = input_kode("ID pemeriksaan yang dibayar: ", belum, petunjuk="(contoh: PM001)")
+    id_pm = input_kode("ID pemeriksaan yang dibayar: ", belum, petunjuk="(contoh: PM001) ")
     if id_pm is None:
         return
     proses_pembayaran(belum[id_pm])
@@ -337,27 +317,38 @@ def laporan_klinik():
         per_dokter[nama_dokter] = per_dokter.get(nama_dokter, 0) + 1
 
     jumlah_semua = len(db["pemeriksaan"])
-    spesialis = set()
+
+    # Perhitungan dengan hasil desimal (float)
+    persen_lunas = 0.0
+    if jumlah_semua > 0:
+        persen_lunas = jumlah_lunas / jumlah_semua * 100
+    rata_umur = None
+    if db["pasien"]:
+        total_umur = 0
+        for p in db["pasien"].values():
+            total_umur += p["umur"]
+        rata_umur = total_umur / len(db["pasien"])
+
+    spesialis = set()   # set: spesialisasi yang sama hanya dihitung sekali
     for d in db["dokter"].values():
         spesialis.add(d["spesialis"])
 
-    tabel = Table()
-    tabel.add_column("Keterangan")
-    tabel.add_column("Nilai", justify="right")
-    tabel.add_row("Total pasien terdaftar", str(len(db["pasien"])))
-    tabel.add_row("Total pemeriksaan", str(jumlah_semua))
-    tabel.add_row("Lunas", str(jumlah_lunas))
-    tabel.add_row("Belum lunas", str(jumlah_semua - jumlah_lunas))
-    tabel.add_row("Total pendapatan (lunas)", rp(pendapatan))
-    tabel.add_row("Tagihan belum dibayar", rp(tagihan))
-    tabel.add_row("Spesialisasi tersedia", ", ".join(sorted(spesialis)))
-    console.print(tabel)
+    data_tabel = [
+        ("Total pasien terdaftar", len(db["pasien"])),
+        ("Rata-rata umur pasien", "-" if rata_umur is None else f"{rata_umur:.1f} tahun"),
+        ("Total pemeriksaan", jumlah_semua),
+        ("Lunas", jumlah_lunas),
+        ("Belum lunas", jumlah_semua - jumlah_lunas),
+        ("Persentase lunas", f"{persen_lunas:.1f}%"),
+        ("Total pendapatan (lunas)", rp(pendapatan)),
+        ("Tagihan belum dibayar", rp(tagihan)),
+        ("Spesialisasi tersedia", ", ".join(sorted(spesialis))),
+    ]
+    cetak_tabel(("Keterangan", "Nilai"), data_tabel, kanan=(1,))
 
     if per_dokter:
         print("\nPemeriksaan per dokter:")
-        tabel2 = Table()
-        tabel2.add_column("Dokter")
-        tabel2.add_column("Jumlah", justify="right")
+        data_dokter = []
         for nama, jumlah in per_dokter.items():
-            tabel2.add_row(nama, str(jumlah))
-        console.print(tabel2)
+            data_dokter.append((nama, jumlah))
+        cetak_tabel(("Dokter", "Jumlah"), data_dokter, kanan=(1,))

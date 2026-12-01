@@ -1,8 +1,18 @@
 # Semua urusan data: baca/simpan database.json dan hitung tagihan.
+#
+# Struktur data (dictionary bertingkat):
+# db = {
+#   "admin":       {"username": ..., "password": ...},
+#   "pasien":      {"P001": {"nama":..., "umur":..., "keluhan":..., "username":..., "password":...}},
+#   "dokter":      {"D1": {"nama":..., "spesialis":..., "hari": (tuple), "tarif": ...}},
+#   "pemeriksaan": [ {"id":..., "kode_pasien":..., "kode_dokter":..., "hari":...,
+#                      "biaya":..., "diskon":..., "total":..., "lunas": True/False}, ... ]
+# }
 import json
 import os
 
 FILE_DB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "database.json")
+DISKON_KHUSUS = 0.20   # diskon 20% (float) untuk balita dan lansia
 
 
 def data_awal():
@@ -12,19 +22,22 @@ def data_awal():
         "pasien": {},
         "dokter": {
             "D1": {"nama": "dr. Sari", "spesialis": "Umum",
-                   "hari": ["Senin", "Rabu", "Jumat"], "tarif": 50000},
+                   "hari": ("Senin", "Rabu", "Jumat"), "tarif": 50000},
             "D2": {"nama": "dr. Andi", "spesialis": "Gigi",
-                   "hari": ["Selasa", "Kamis"], "tarif": 75000},
+                   "hari": ("Selasa", "Kamis"), "tarif": 75000},
             "D3": {"nama": "dr. Rina", "spesialis": "Anak",
-                   "hari": ["Senin", "Kamis", "Sabtu"], "tarif": 60000},
+                   "hari": ("Senin", "Kamis", "Sabtu"), "tarif": 60000},
         },
         "pemeriksaan": [],
     }
 
 
 def simpan_data(data):
-    with open(FILE_DB, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=4, ensure_ascii=False)
+    try:
+        with open(FILE_DB, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=4, ensure_ascii=False)
+    except OSError:
+        print("Peringatan: data gagal disimpan ke database.json!")
 
 
 def muat_data():
@@ -34,15 +47,17 @@ def muat_data():
         simpan_data(data)
         return data
 
-    # File ada -> baca, lalu pastikan semua bagian penting ada
+    # File ada -> baca, pastikan semua bagian ada, ubah "hari" kembali jadi tuple
     try:
         with open(FILE_DB, "r", encoding="utf-8") as f:
             data = json.load(f)
         for kunci in ("admin", "pasien", "dokter", "pemeriksaan"):
             if kunci not in data:
                 raise KeyError(kunci)
+        for dokter in data["dokter"].values():
+            dokter["hari"] = tuple(dokter["hari"])   # JSON hanya mengenal list
         return data
-    except (ValueError, KeyError, TypeError, OSError):
+    except (ValueError, KeyError, TypeError, AttributeError, OSError):
         print("Database rusak/tidak lengkap. File lama dicadangkan, database baru dibuat.")
         try:
             os.replace(FILE_DB, FILE_DB + ".rusak")
@@ -66,7 +81,7 @@ def buat_kode(awalan, daftar_kode):
 def hitung_tagihan(umur, tarif):
     """Diskon 20% untuk umur <= 5 atau >= 60. Hasil: (biaya, diskon, total)."""
     if umur <= 5 or umur >= 60:
-        diskon = tarif * 20 // 100
+        diskon = round(tarif * DISKON_KHUSUS)
     else:
         diskon = 0
     return tarif, diskon, tarif - diskon

@@ -1,11 +1,9 @@
-# Jalankan program dari file ini: python main.py
-from InquirerPy import inquirer
-from InquirerPy.base.control import Choice
-
+# Jalankan program dari file ini:  python main.py
 from auth import login_admin, login_user, registrasi
 from admin import menu_admin
 from user import menu_user
-from tampilan import baris, bersihkan
+from validasi import tampilkan_menu
+from tampilan import bersihkan
 
 
 def jeda():
@@ -15,18 +13,8 @@ def jeda():
 def menu_utama():
     bersihkan()
     while True:
-        print(baris)
-        print("Clinic Management System")
-
-        pilihan = inquirer.select(
-            message="Pilihan yang tersedia: ",
-            choices=[
-                Choice(value=1, name="[1].Login sebagai admin"),
-                Choice(value=2, name="[2].Login sebagai user"),
-                Choice(value=3, name="[3].Registrasi"),
-                Choice(value=4, name="[4].Exit"),
-            ]
-        ).execute()
+        pilihan = tampilkan_menu("Clinic Management System", (
+            "Login sebagai admin", "Login sebagai user", "Registrasi", "Exit"))
 
         if pilihan == 1:
             if login_admin():

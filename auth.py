@@ -1,8 +1,6 @@
 # Login admin, login user, dan registrasi.
-from InquirerPy import inquirer
-
 from data import db, simpan_data, buat_kode
-from validasi import input_angka, input_teks, input_password
+from validasi import input_angka, input_teks, input_password, baca_password
 from tampilan import judul
 
 MAKS_PERCOBAAN = 3
@@ -11,8 +9,8 @@ MAKS_PERCOBAAN = 3
 def login_admin():
     judul("LOGIN ADMIN")
     for percobaan in range(1, MAKS_PERCOBAAN + 1):
-        username = inquirer.text(message="Username: ").execute().strip().lower()
-        password = inquirer.secret(message="Password: ").execute()
+        username = input("Username: ").strip().lower()
+        password = baca_password("Password: ")
 
         if username == db["admin"]["username"] and password == db["admin"]["password"]:
             print("\nLogin admin berhasil!")
@@ -34,8 +32,8 @@ def login_user():
         return None
 
     for percobaan in range(1, MAKS_PERCOBAAN + 1):
-        username = inquirer.text(message="Username: ").execute().strip().lower()
-        password = inquirer.secret(message="Password: ").execute()
+        username = input("Username: ").strip().lower()
+        password = baca_password("Password: ")
 
         for kode, pasien in db["pasien"].items():
             if pasien["username"] == username and pasien["password"] == password:
@@ -57,14 +55,15 @@ def registrasi():
     umur = input_angka("Umur (0-120) : ", 0, 120)
     keluhan = input_teks("Keluhan      : ", maks=40, minimal=3)
 
-    # Username harus unik (tidak boleh sama dengan pasien lain atau admin)
+    # Set berisi semua username yang sudah dipakai (set = elemen unik)
+    terpakai = set()
+    terpakai.add(db["admin"]["username"])
+    for pasien in db["pasien"].values():
+        terpakai.add(pasien["username"])
+
     while True:
         username = input_teks("Username     : ", maks=15, mode="username")
-        terpakai = username == db["admin"]["username"]
-        for pasien in db["pasien"].values():
-            if pasien["username"] == username:
-                terpakai = True
-        if terpakai:
+        if username in terpakai:
             print("Username sudah dipakai, coba yang lain!")
         else:
             break
@@ -72,7 +71,7 @@ def registrasi():
     # Password harus diketik dua kali dengan hasil sama
     while True:
         password = input_password("Password     : ", username)
-        if password == inquirer.secret(message="Ulangi password: ").execute():
+        if password == baca_password("Ulangi password: "):
             break
         print("Password tidak sama, ulangi!")
 
