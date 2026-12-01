@@ -1,44 +1,36 @@
+# Fitur-fitur yang dipakai admin (dan sebagian dipakai user):
+# tabel, kelola pasien, pemeriksaan, pembayaran, laporan.
 from InquirerPy import inquirer
 from InquirerPy.base.control import Choice
-from rich.console import Console
 from rich.markup import escape
 from rich.table import Table
-import os
 
-from data import db, simpan_data, buat_kode
-from validasi import input_angka, input_teks, input_uang, input_kode
+from data import db, simpan_data, tambah_pemeriksaan
+from validasi import (input_angka, input_teks, input_uang, input_kode,
+                      cek_pemeriksaan, punya_tagihan)
 from auth import registrasi
-
-baris = "=" * 60
-console = Console()
+from tampilan import baris, console, judul, rp, bersihkan
 
 
-def judul(teks):
-    print(baris)
-    print(teks.center(60))
-    print(baris)
-
-
-def rp(angka):
-    return "Rp " + f"{int(angka):,}".replace(",", ".")
-
-
+# ---------------------------------------------------------------
+# Tabel (hanya menampilkan, tidak membersihkan layar)
+# ---------------------------------------------------------------
 
 def tampil_tabel_pasien(daftar):
-    os.system("cls")
-    tabel = Table(show_lines=False)
+    """daftar berisi pasangan (kode, data_pasien)."""
+    tabel = Table()
     tabel.add_column("Kode")
     tabel.add_column("Nama")
     tabel.add_column("Umur", justify="right")
     tabel.add_column("Keluhan")
     tabel.add_column("Username")
     for kode, p in daftar:
+        # escape() supaya tanda [ ] di keluhan tidak dianggap format warna
         tabel.add_row(kode, p["nama"], str(p["umur"]), escape(p["keluhan"]), p["username"])
     console.print(tabel)
 
 
 def tampil_dokter():
-    os.system("cls")
     tabel = Table()
     tabel.add_column("Kode")
     tabel.add_column("Nama")
@@ -51,7 +43,6 @@ def tampil_dokter():
 
 
 def tampil_tabel_pemeriksaan(daftar):
-    os.system("cls")
     tabel = Table()
     tabel.add_column("ID")
     tabel.add_column("Pasien")
@@ -60,18 +51,22 @@ def tampil_tabel_pemeriksaan(daftar):
     tabel.add_column("Total", justify="right")
     tabel.add_column("Status")
     for pm in daftar:
-        pasien = db["pasien"].get(pm["kode_pasien"], {"nama": "(dihapus)"})["nama"]
-        dokter = db["dokter"][pm["kode_dokter"]]["nama"]
+        nama_pasien = db["pasien"][pm["kode_pasien"]]["nama"]
+        nama_dokter = db["dokter"][pm["kode_dokter"]]["nama"]
         if pm["lunas"]:
             status = "[green]LUNAS[/green]"
         else:
             status = "[red]BELUM LUNAS[/red]"
-        tabel.add_row(pm["id"], pasien, dokter, pm["hari"], rp(pm["total"]), status)
+        tabel.add_row(pm["id"], nama_pasien, nama_dokter, pm["hari"], rp(pm["total"]), status)
     console.print(tabel)
 
 
+# ---------------------------------------------------------------
+# Kelola pasien
+# ---------------------------------------------------------------
+
 def tampil_pasien():
-    os.system("cls")
+    bersihkan()
     judul("DATA PASIEN")
     if not db["pasien"]:
         print("Belum ada data pasien.")
@@ -89,27 +84,28 @@ def tampil_pasien():
 
     daftar = list(db["pasien"].items())
     if urutan == 1:
-        daftar = sorted(daftar, key=lambda x: x[1]["nama"].lower())
+        daftar.sort(key=lambda x: x[1]["nama"].lower())
     elif urutan == 2:
-        daftar = sorted(daftar, key=lambda x: x[1]["umur"])
+        daftar.sort(key=lambda x: x[1]["umur"])
     elif urutan == 3:
-        daftar = sorted(daftar, key=lambda x: x[1]["umur"], reverse=True)
+        daftar.sort(key=lambda x: x[1]["umur"], reverse=True)
     else:
-        daftar = sorted(daftar, key=lambda x: x[0])
+        daftar.sort(key=lambda x: x[0])
 
     print()
     tampil_tabel_pasien(daftar)
 
 
 def ubah_pasien():
-    os.system("cls")
+    bersihkan()
     judul("UBAH DATA PASIEN")
     if not db["pasien"]:
         print("Belum ada data pasien.")
         return
 
     tampil_tabel_pasien(db["pasien"].items())
-    kode = input_kode("\nKode pasien yang diubah: ", db["pasien"])
+    print()
+    kode = input_kode("Kode pasien yang diubah: ", db["pasien"])
     if kode is None:
         return
 
@@ -124,11 +120,11 @@ def ubah_pasien():
     ).execute()
 
     if bagian == "nama":
-        db["pasien"][kode]["nama"] = input_teks("Nama baru    : ", mode="huruf")
+        db["pasien"][kode]["nama"] = input_teks("Nama baru    : ", mode="huruf", minimal=3)
     elif bagian == "umur":
         db["pasien"][kode]["umur"] = input_angka("Umur baru    : ", 0, 120)
     elif bagian == "keluhan":
-        db["pasien"][kode]["keluhan"] = input_teks("Keluhan baru : ", maks=40)
+        db["pasien"][kode]["keluhan"] = input_teks("Keluhan baru : ", maks=40, minimal=3)
     else:
         return
 
@@ -137,15 +133,19 @@ def ubah_pasien():
 
 
 def hapus_pasien():
-    os.system("cls")
+    bersihkan()
     judul("HAPUS PASIEN")
     if not db["pasien"]:
         print("Belum ada data pasien.")
         return
 
     tampil_tabel_pasien(db["pasien"].items())
-    kode = input_kode("\nKode pasien yang dihapus: ", db["pasien"])
+    print()
+    kode = input_kode("Kode pasien yang dihapus: ", db["pasien"])
     if kode is None:
+        return
+    if punya_tagihan(db, kode):
+        print("Pasien masih punya tagihan belum lunas, tidak bisa dihapus!")
         return
 
     nama = db["pasien"][kode]["nama"]
@@ -153,24 +153,30 @@ def hapus_pasien():
         message=f"Hapus {nama} beserta riwayat pemeriksaannya?",
         default=False
     ).execute()
-
-    if yakin:
-        del db["pasien"][kode]
-        db["pemeriksaan"] = [pm for pm in db["pemeriksaan"] if pm["kode_pasien"] != kode]
-        simpan_data(db)
-        print("Data pasien dihapus.")
-    else:
+    if not yakin:
         print("Penghapusan dibatalkan.")
+        return
+
+    del db["pasien"][kode]
+    # Simpan hanya pemeriksaan milik pasien lain
+    sisa = []
+    for pm in db["pemeriksaan"]:
+        if pm["kode_pasien"] != kode:
+            sisa.append(pm)
+    db["pemeriksaan"] = sisa
+    simpan_data(db)
+    print("Data pasien dihapus.")
 
 
 def cari_pasien():
-    os.system("cls")
+    bersihkan()
     judul("CARI PASIEN")
     if not db["pasien"]:
         print("Belum ada data pasien.")
         return
 
-    kunci = input_teks("Kata kunci (nama/kode): ", maks=30).lower()
+    kunci = input_teks("Kata kunci (nama/kode): ", maks=30,
+                       petunjuk="(sebagian nama, atau kode lengkap seperti P001)").lower()
     hasil = []
     for kode, p in db["pasien"].items():
         if kunci in p["nama"].lower() or kunci == kode.lower():
@@ -184,7 +190,7 @@ def cari_pasien():
 
 
 def kelola_pasien():
-    os.system("cls")
+    bersihkan()
     while True:
         print(baris)
         print("Kelola Pasien")
@@ -215,60 +221,60 @@ def kelola_pasien():
             break
 
 
+# ---------------------------------------------------------------
+# Dokter & pemeriksaan
+# ---------------------------------------------------------------
+
 def lihat_dokter():
-    os.system("cls")
+    bersihkan()
     judul("DOKTER & JADWAL")
     tampil_dokter()
 
 
+def tampil_rincian(pm):
+    print(f"Biaya  : {rp(pm['biaya'])}")
+    print(f"Diskon : {rp(pm['diskon'])}")
+    print(f"Total  : {rp(pm['total'])}  (BELUM LUNAS)")
+
+
 def buat_pemeriksaan():
-    os.system("cls")
+    bersihkan()
     judul("BUAT PEMERIKSAAN")
     if not db["pasien"]:
         print("Tambah pasien terlebih dahulu!")
         return
 
     tampil_tabel_pasien(db["pasien"].items())
-    kode_pasien = input_kode("\nKode pasien: ", db["pasien"])
+    print()
+    kode_pasien = input_kode("Kode pasien: ", db["pasien"])
     if kode_pasien is None:
         return
-    pasien = db["pasien"][kode_pasien]
 
     print()
     tampil_dokter()
-    kode_dokter = input_kode("\nKode dokter: ", db["dokter"])
+    print()
+    kode_dokter = input_kode("Kode dokter: ", db["dokter"])
     if kode_dokter is None:
         return
-    dokter = db["dokter"][kode_dokter]
 
     hari = inquirer.select(
         message="Pilih hari praktik: ",
-        choices=list(dokter["hari"])
+        choices=db["dokter"][kode_dokter]["hari"]
     ).execute()
 
-    biaya = dokter["tarif"]
-    if pasien["umur"] <= 5 or pasien["umur"] >= 60:
-        diskon = biaya * 20 // 100
-    else:
-        diskon = 0
-    total = biaya - diskon
+    masalah = cek_pemeriksaan(db, kode_pasien, kode_dokter, hari)
+    if masalah:
+        for m in masalah:
+            print(f"- {m}")
+        return
 
-    id_pm = buat_kode("PM", [pm["id"] for pm in db["pemeriksaan"]])
-    db["pemeriksaan"].append({
-        "id": id_pm, "kode_pasien": kode_pasien, "kode_dokter": kode_dokter,
-        "hari": hari, "biaya": biaya, "diskon": diskon, "total": total,
-        "lunas": False,
-    })
-    simpan_data(db)
-
-    print(f"\nPemeriksaan {id_pm} berhasil dibuat untuk {pasien['nama']}.")
-    print(f"Biaya  : {rp(biaya)}")
-    print(f"Diskon : {rp(diskon)}")
-    print(f"Total  : {rp(total)}  (BELUM LUNAS)")
+    pm = tambah_pemeriksaan(kode_pasien, kode_dokter, hari)
+    print(f"\nPemeriksaan {pm['id']} berhasil dibuat untuk {db['pasien'][kode_pasien]['nama']}.")
+    tampil_rincian(pm)
 
 
 def lihat_pemeriksaan():
-    os.system("cls")
+    bersihkan()
     judul("DAFTAR PEMERIKSAAN")
     if not db["pemeriksaan"]:
         print("Belum ada data pemeriksaan.")
@@ -276,57 +282,72 @@ def lihat_pemeriksaan():
     tampil_tabel_pemeriksaan(db["pemeriksaan"])
 
 
+# ---------------------------------------------------------------
+# Pembayaran & laporan
+# ---------------------------------------------------------------
+
+def proses_pembayaran(pm):
+    """Minta uang bayar lalu tandai lunas. Dipakai admin dan user."""
+    print(f"Total tagihan: {rp(pm['total'])}")
+    bayar = input_uang("Uang bayar    : ")
+    if bayar >= pm["total"]:
+        pm["lunas"] = True
+        simpan_data(db)
+        print(f"Pembayaran berhasil! Kembalian: {rp(bayar - pm['total'])}")
+    else:
+        print(f"Uang kurang {rp(pm['total'] - bayar)}. Status tetap BELUM LUNAS.")
+
+
 def bayar_pemeriksaan():
-    os.system("cls")
+    bersihkan()
     judul("PEMBAYARAN")
-    belum = [pm for pm in db["pemeriksaan"] if not pm["lunas"]]
+
+    # belum = {"PM001": data pemeriksaan, ...} khusus yang belum lunas
+    belum = {}
+    for pm in db["pemeriksaan"]:
+        if not pm["lunas"]:
+            belum[pm["id"]] = pm
     if not belum:
         print("Tidak ada tagihan yang belum lunas.")
         return
 
-    tampil_tabel_pemeriksaan(belum)
-    os.system("cls")
-    id_pm = inquirer.text(message="\nID pemeriksaan yang dibayar: ").execute().strip().upper()
-
-    target = None
-    for pm in belum:
-        if pm["id"] == id_pm:
-            target = pm
-    if target is None:
-        print("ID tidak ditemukan atau sudah lunas!")
+    tampil_tabel_pemeriksaan(belum.values())
+    print()
+    id_pm = input_kode("ID pemeriksaan yang dibayar: ", belum, petunjuk="(contoh: PM001)")
+    if id_pm is None:
         return
-
-    print(f"Total tagihan: {rp(target['total'])}")
-    bayar = input_uang("Uang bayar    : ")
-    if bayar >= target["total"]:
-        target["lunas"] = True
-        simpan_data(db)
-        print(f"Pembayaran berhasil! Kembalian: {rp(bayar - target['total'])}")
-    else:
-        print(f"Uang kurang {rp(target['total'] - bayar)}. Status tetap BELUM LUNAS.")
+    proses_pembayaran(belum[id_pm])
 
 
 def laporan_klinik():
-    os.system("cls")
+    bersihkan()
     judul("LAPORAN KLINIK")
-    semua = db["pemeriksaan"]
-    lunas = [pm for pm in semua if pm["lunas"]]
-    pendapatan = sum(pm["total"] for pm in lunas)
-    tagihan = sum(pm["total"] for pm in semua if not pm["lunas"])
-    spesialis = {d["spesialis"] for d in db["dokter"].values()}
 
-    per_dokter = {}
-    for pm in semua:
-        nama = db["dokter"][pm["kode_dokter"]]["nama"]
-        per_dokter[nama] = per_dokter.get(nama, 0) + 1
+    jumlah_lunas = 0
+    pendapatan = 0      # total dari yang sudah lunas
+    tagihan = 0         # total dari yang belum lunas
+    per_dokter = {}     # {"dr. Sari": jumlah pemeriksaan}
+    for pm in db["pemeriksaan"]:
+        if pm["lunas"]:
+            jumlah_lunas += 1
+            pendapatan += pm["total"]
+        else:
+            tagihan += pm["total"]
+        nama_dokter = db["dokter"][pm["kode_dokter"]]["nama"]
+        per_dokter[nama_dokter] = per_dokter.get(nama_dokter, 0) + 1
+
+    jumlah_semua = len(db["pemeriksaan"])
+    spesialis = set()
+    for d in db["dokter"].values():
+        spesialis.add(d["spesialis"])
 
     tabel = Table()
     tabel.add_column("Keterangan")
     tabel.add_column("Nilai", justify="right")
     tabel.add_row("Total pasien terdaftar", str(len(db["pasien"])))
-    tabel.add_row("Total pemeriksaan", str(len(semua)))
-    tabel.add_row("Lunas", str(len(lunas)))
-    tabel.add_row("Belum lunas", str(len(semua) - len(lunas)))
+    tabel.add_row("Total pemeriksaan", str(jumlah_semua))
+    tabel.add_row("Lunas", str(jumlah_lunas))
+    tabel.add_row("Belum lunas", str(jumlah_semua - jumlah_lunas))
     tabel.add_row("Total pendapatan (lunas)", rp(pendapatan))
     tabel.add_row("Tagihan belum dibayar", rp(tagihan))
     tabel.add_row("Spesialisasi tersedia", ", ".join(sorted(spesialis)))

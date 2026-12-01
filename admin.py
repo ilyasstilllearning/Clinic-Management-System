@@ -1,15 +1,14 @@
+# Menu untuk admin. Semua fitur ada di kelola.py.
 from InquirerPy import inquirer
 from InquirerPy.base.control import Choice
-import os
 
 from kelola import (kelola_pasien, lihat_dokter, buat_pemeriksaan,
                     lihat_pemeriksaan, bayar_pemeriksaan, laporan_klinik)
-
-baris = "=" * 60
+from tampilan import baris, bersihkan
 
 
 def menu_admin():
-    os.system("cls")
+    bersihkan()
     while True:
         print(baris)
         print("Menu Admin")

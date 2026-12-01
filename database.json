@@ -4,13 +4,6 @@
         "password": "admin123"
     },
     "pasien": {
-        "P002": {
-            "nama": "Ilyasaa",
-            "umur": 19,
-            "keluhan": "sakit",
-            "username": "ilyas",
-            "password": "1234"
-        },
         "P003": {
             "nama": "Falih",
             "umur": 12,
@@ -24,6 +17,27 @@
             "keluhan": "sakit burit",
             "username": "nabil",
             "password": "abc123"
+        },
+        "P005": {
+            "nama": "Test",
+            "umur": 120,
+            "keluhan": "mantap",
+            "username": "user",
+            "password": "Password08"
+        },
+        "P006": {
+            "nama": "Awd",
+            "umur": 12,
+            "keluhan": "212",
+            "username": "makan",
+            "password": "Quinn777"
+        },
+        "P007": {
+            "nama": "Awd",
+            "umur": 12,
+            "keluhan": "awds",
+            "username": "brthenn",
+            "password": "User12345"
         }
     },
     "dokter": {

@@ -1,12 +1,11 @@
+# Jalankan program dari file ini: python main.py
 from InquirerPy import inquirer
 from InquirerPy.base.control import Choice
-import os
 
 from auth import login_admin, login_user, registrasi
 from admin import menu_admin
-from user import menuUser
-
-baris = "=" * 60
+from user import menu_user
+from tampilan import baris, bersihkan
 
 
 def jeda():
@@ -14,7 +13,7 @@ def jeda():
 
 
 def menu_utama():
-    os.system('cls')
+    bersihkan()
     while True:
         print(baris)
         print("Clinic Management System")
@@ -37,7 +36,7 @@ def menu_utama():
         elif pilihan == 2:
             kode_pasien = login_user()
             if kode_pasien is not None:
-                menuUser(kode_pasien)
+                menu_user(kode_pasien)
             else:
                 jeda()
         elif pilihan == 3:
@@ -49,4 +48,7 @@ def menu_utama():
 
 
 if __name__ == "__main__":
-    menu_utama()
+    try:
+        menu_utama()
+    except (KeyboardInterrupt, EOFError):
+        print("\nProgram dihentikan. Terima kasih.")
