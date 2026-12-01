@@ -1,123 +1,113 @@
-# Menu dan fitur untuk pasien (user).
-from data import db, simpan_data, tambah_pemeriksaan, hitung_tagihan
-from validasi import (input_kode, input_password, baca_password, tampilkan_menu,
-                      pilih_opsi, konfirmasi, cek_pemeriksaan)
-from kelola import (tampil_dokter, tampil_tabel_pemeriksaan, lihat_dokter,
-                    proses_pembayaran, tampil_rincian)
-from tampilan import judul, rp, bersihkan
+from InquirerPy import inquirer
+from InquirerPy.base.control import Choice
+import os
+
+from data import db, simpan_data, buat_kode
+from validasi import input_uang, input_kode
+from kelola import rp, tampil_dokter, tampil_tabel_pemeriksaan, lihat_dokter
+
+baris = "=" * 60
 
 
-def daftar_periksa(kode_pasien):
-    bersihkan()
-    judul("DAFTAR PERIKSA")
-    pasien = db["pasien"][kode_pasien]
+def daftarPeriksa(kodePasien):
+    pasien = db["pasien"][kodePasien]
 
     tampil_dokter()
-    print()
-    kode_dokter = input_kode("Kode dokter: ", db["dokter"])
-    if kode_dokter is None:
+    kodeDokter = input_kode("\nKode dokter: ", db["dokter"])
+    if kodeDokter is None:
         return
-    dokter = db["dokter"][kode_dokter]
+    dokter = db["dokter"][kodeDokter]
 
-    nomor = pilih_opsi("Pilih hari praktik:", dokter["hari"])
-    hari = dokter["hari"][nomor - 1]
+    hari = inquirer.select(
+        message="Pilih hari praktik: ",
+        choices=list(dokter["hari"])
+    ).execute()
 
-    masalah = cek_pemeriksaan(db, kode_pasien, kode_dokter, hari)
-    if masalah:
-        for m in masalah:
-            print(f"- {m}")
-        return
+    # diskon 20% untuk umur 5 tahun ke bawah dan 60 tahun ke atas
+    biaya = dokter["tarif"]
+    if pasien["umur"] <= 5 or pasien["umur"] >= 60:
+        diskon = biaya * 20 // 100
+    else:
+        diskon = 0
+    total = biaya - diskon
 
-    biaya, diskon, total = hitung_tagihan(pasien["umur"], dokter["tarif"])
-    if not konfirmasi(f"Daftar ke {dokter['nama']} hari {hari} dengan total {rp(total)}?",
-                      default=True):
+    yakin = inquirer.confirm(
+        message=f"Daftar ke {dokter['nama']} hari {hari} dengan total {rp(total)}?",
+        default=True
+    ).execute()
+    if not yakin:
         print("Pendaftaran dibatalkan.")
         return
 
-    pm = tambah_pemeriksaan(kode_pasien, kode_dokter, hari)
-    print(f"\nPendaftaran berhasil! ID pemeriksaan kamu: {pm['id']}")
-    tampil_rincian(pm)
+    idPm = buat_kode("PM", [pm["id"] for pm in db["pemeriksaan"]])
+    db["pemeriksaan"].append({
+        "id": idPm, "kode_pasien": kodePasien, "kode_dokter": kodeDokter,
+        "hari": hari, "biaya": biaya, "diskon": diskon, "total": total,
+        "lunas": False,
+    })
+    simpan_data(db)
+
+    print(f"\nPendaftaran berhasil! ID pemeriksaan kamu: {idPm}")
+    print(f"Biaya  : {rp(biaya)}")
+    print(f"Diskon : {rp(diskon)}")
+    print(f"Total  : {rp(total)}  (BELUM LUNAS)")
 
 
-def riwayat_pembayaran(kode_pasien):
-    bersihkan()
-    judul("RIWAYAT & PEMBAYARAN")
-
-    riwayat = []
-    belum = {}      # {"PM001": data pemeriksaan} khusus yang belum lunas
-    for pm in db["pemeriksaan"]:
-        if pm["kode_pasien"] == kode_pasien:
-            riwayat.append(pm)
-            if not pm["lunas"]:
-                belum[pm["id"]] = pm
-
+def riwayatPembayaran(kodePasien):
+    os.system("cls")
+    # hanya ambil pemeriksaan milik pasien yang sedang login
+    riwayat = [pm for pm in db["pemeriksaan"] if pm["kode_pasien"] == kodePasien]
     if not riwayat:
         print("Kamu belum punya riwayat pemeriksaan.")
         return
 
     tampil_tabel_pemeriksaan(riwayat)
 
+    belum = {pm["id"]: pm for pm in riwayat if not pm["lunas"]}
     if not belum:
         print("Semua tagihan kamu sudah lunas.")
         return
 
-    if not konfirmasi("Mau bayar tagihan sekarang?", default=False):
+    mauBayar = inquirer.confirm(message="Mau bayar tagihan sekarang?", default=False).execute()
+    if not mauBayar:
         return
 
-    id_pm = input_kode("ID pemeriksaan yang dibayar: ", belum)
-    if id_pm is None:
+    idPm = input_kode("ID pemeriksaan yang dibayar: ", belum)
+    if idPm is None:
         return
-    proses_pembayaran(belum[id_pm])
+    target = belum[idPm]
+
+    print(f"Total tagihan: {rp(target['total'])}")
+    bayar = input_uang("Uang bayar    : ")
+    if bayar >= target["total"]:
+        target["lunas"] = True
+        simpan_data(db)
+        print(f"Pembayaran berhasil! Kembalian: {rp(bayar - target['total'])}")
+    else:
+        print(f"Uang kurang {rp(target['total'] - bayar)}. Status tetap BELUM LUNAS.")
 
 
-def ubah_password(kode_pasien):
-    bersihkan()
-    judul("UBAH PASSWORD")
-    pasien = db["pasien"][kode_pasien]
-
-    # Konfirmasi password lama (maksimal 3 kali)
-    benar = False
-    for percobaan in range(1, 4):
-        lama = baca_password("Password lama: ")
-        if lama == pasien["password"]:
-            benar = True
-            break
-        sisa = 3 - percobaan
-        if sisa > 0:
-            print(f"Password lama salah! Sisa percobaan: {sisa}")
-    if not benar:
-        print("Password lama salah 3 kali.")
-        return
-
-    # Password baru
+def menuUser(kodePasien):
+    os.system("cls")
     while True:
-        baru = input_password("Password baru: ", pasien["username"])
-        if baru == lama:
-            print("Password baru tidak boleh sama dengan yang lama!")
-        elif baru != baca_password("Ulangi password: "):
-            print("Password tidak sama, ulangi!")
-        else:
-            break
+        print(baris)
+        print("Menu User")
 
-    pasien["password"] = baru
-    simpan_data(db)
-    print("Password berhasil diubah.")
-
-
-def menu_user(kode_pasien):
-    bersihkan()
-    while True:
-        pilihan = tampilkan_menu("Menu User", (
-            "Lihat dokter & jadwal", "Daftar periksa",
-            "Riwayat & pembayaran", "Ubah password", "Logout"))
+        pilihan = inquirer.select(
+            message="Pilihan yang tersedia: ",
+            choices=[
+                Choice(value=1, name="[1].Lihat dokter & jadwal"),
+                Choice(value=2, name="[2].Daftar periksa"),
+                Choice(value=3, name="[3].Riwayat & pembayaran"),
+                Choice(value=4, name="[4].Logout"),
+            ]
+        ).execute()
 
         if pilihan == 1:
             lihat_dokter()
         elif pilihan == 2:
-            daftar_periksa(kode_pasien)
+            daftarPeriksa(kodePasien)
         elif pilihan == 3:
-            riwayat_pembayaran(kode_pasien)
+            riwayatPembayaran(kodePasien)
         elif pilihan == 4:
-            ubah_password(kode_pasien)
-        elif pilihan == 5:
             break

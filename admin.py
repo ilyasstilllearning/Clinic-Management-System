@@ -1,16 +1,31 @@
-# Menu untuk admin. Semua fiturnya ada di kelola.py.
+from InquirerPy import inquirer
+from InquirerPy.base.control import Choice
+import os
+
 from kelola import (kelola_pasien, lihat_dokter, buat_pemeriksaan,
                     lihat_pemeriksaan, bayar_pemeriksaan, laporan_klinik)
-from validasi import tampilkan_menu
-from tampilan import bersihkan
+
+baris = "=" * 60
 
 
 def menu_admin():
-    bersihkan()
+    os.system("cls")
     while True:
-        pilihan = tampilkan_menu("Menu Admin", (
-            "Kelola pasien", "Lihat dokter & jadwal", "Buat pemeriksaan",
-            "Daftar pemeriksaan", "Pembayaran", "Laporan klinik", "Logout"))
+        print(baris)
+        print("Menu Admin")
+
+        pilihan = inquirer.select(
+            message="Pilihan yang tersedia: ",
+            choices=[
+                Choice(value=1, name="[1].Kelola pasien"),
+                Choice(value=2, name="[2].Lihat dokter & jadwal"),
+                Choice(value=3, name="[3].Buat pemeriksaan"),
+                Choice(value=4, name="[4].Daftar pemeriksaan"),
+                Choice(value=5, name="[5].Pembayaran"),
+                Choice(value=6, name="[6].Laporan klinik"),
+                Choice(value=7, name="[7].Logout"),
+            ]
+        ).execute()
 
         if pilihan == 1:
             kelola_pasien()
