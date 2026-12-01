@@ -1,43 +1,44 @@
-from InquirerPy import inquirer
 from InquirerPy.base.control import Choice
-import os
-
-from kelola import (kelola_pasien, lihat_dokter, buat_pemeriksaan,
-                    lihat_pemeriksaan, bayar_pemeriksaan, laporan_klinik)
-
-baris = "=" * 60
+from InquirerPy.separator import Separator
+from kelola_pasien import tampilan_kelola_pasien
+from kelola_dokter import tampilkan_dokter
+from kelola_pemeriksaan import buat_pemeriksaan, tampilkan_pemeriksaan
+from kelola_pembayaran import bayar_pemeriksaan
+from rekapitulasi import rekapitulasi
+from util import baris, reset, pilih
 
 
 def menu_admin():
-    os.system("cls")
     while True:
+        reset()
         print(baris)
-        print("Menu Admin")
-
-        pilihan = inquirer.select(
-            message="Pilihan yang tersedia: ",
-            choices=[
-                Choice(value=1, name="[1].Kelola pasien"),
-                Choice(value=2, name="[2].Lihat dokter & jadwal"),
-                Choice(value=3, name="[3].Buat pemeriksaan"),
-                Choice(value=4, name="[4].Daftar pemeriksaan"),
-                Choice(value=5, name="[5].Pembayaran"),
-                Choice(value=6, name="[6].Laporan klinik"),
-                Choice(value=7, name="[7].Logout"),
-            ]
-        ).execute()
+        print("C L I N I C   M A N A G E".center(60))
+        print("Sistem Manajemen Klinik".center(60))
+        print(baris)
+        print("SELAMAT DATANG DI MENU ADMIN".center(60))
+        print(baris)
+        pilihan = pilih("PILIHAN YANG TERSEDIA: ", [
+            Choice(value=1, name="[1] Kelola Data Pasien"),
+            Choice(value=2, name="[2] Lihat Dokter & Jadwal"),
+            Choice(value=3, name="[3] Buat Pemeriksaan"),
+            Choice(value=4, name="[4] Daftar Pemeriksaan"),
+            Choice(value=5, name="[5] Pembayaran"),
+            Choice(value=6, name="[6] Rekapitulasi"),
+            Choice(value=7, name="[7] Logout"),
+            Separator(baris),
+        ])
 
         if pilihan == 1:
-            kelola_pasien()
+            tampilan_kelola_pasien()
         elif pilihan == 2:
-            lihat_dokter()
+            tampilkan_dokter()
         elif pilihan == 3:
             buat_pemeriksaan()
         elif pilihan == 4:
-            lihat_pemeriksaan()
+            tampilkan_pemeriksaan()
         elif pilihan == 5:
             bayar_pemeriksaan()
         elif pilihan == 6:
-            laporan_klinik()
-        elif pilihan == 7:
+            rekapitulasi()
+        else:  # 7 atau Ctrl+C
             break

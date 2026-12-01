@@ -3,29 +3,7 @@
         "username": "admin",
         "password": "admin123"
     },
-    "pasien": {
-        "P002": {
-            "nama": "Ilyasaa",
-            "umur": 19,
-            "keluhan": "sakit",
-            "username": "ilyas",
-            "password": "1234"
-        },
-        "P003": {
-            "nama": "Falih",
-            "umur": 12,
-            "keluhan": "sakit",
-            "username": "falih123",
-            "password": "1234"
-        },
-        "P004": {
-            "nama": "Nabil",
-            "umur": 19,
-            "keluhan": "sakit burit",
-            "username": "nabil",
-            "password": "abc123"
-        }
-    },
+    "pasien": {},
     "dokter": {
         "D1": {
             "nama": "dr. Sari",
@@ -60,19 +38,10 @@
     "pemeriksaan": [
         {
             "id": "PM001",
-            "kode_pasien": "P003",
-            "kode_dokter": "D3",
-            "hari": "Kamis",
-            "biaya": 60000,
-            "diskon": 0,
-            "total": 60000,
-            "lunas": true
-        },
-        {
-            "id": "PM002",
-            "kode_pasien": "P004",
+            "kode_pasien": "P001",
             "kode_dokter": "D1",
             "hari": "Senin",
+            "tanggal": "2026-12-07",
             "biaya": 50000,
             "diskon": 0,
             "total": 50000,
