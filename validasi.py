@@ -3,17 +3,13 @@ import data
 
 KUOTA_MAKS = 5
 UANG_MAKS = 100_000_000
-SIMBOL_KELUHAN = ",.-/()"  # tanda baca yang boleh dipakai di keluhan
+SIMBOL_KELUHAN = ",.-/()"
 
 
 def angka_bulat(teks):
     return teks.isascii() and teks.isdecimal()
 
-
-# ---------- input berulang sampai valid ----------
-
 def minta_input(pesan, cek, boleh_kosong=False, rahasia=False):
-    """Ulangi input sampai lolos fungsi cek. Mengembalikan nilai hasil cek."""
     while True:
         if rahasia:
             nilai = pwinput.pwinput(pesan)
@@ -28,7 +24,6 @@ def minta_input(pesan, cek, boleh_kosong=False, rahasia=False):
 
 
 def minta_kode(pesan, sumber, label, pesan_tidak_ada=None):
-    """Minta kode sampai ada di sumber (dictionary). Dikosongkan = batal."""
     kode = minta_input(
         f"{pesan} (kosong = batal): ",
         lambda k: cek_kode(k, sumber, label, pesan_tidak_ada),
@@ -50,9 +45,6 @@ def minta_password(username):
             return password
         except ValueError as e:
             print(f">> {e}")
-
-
-# ---------- aturan per data ----------
 
 def cek_nama(nama):
     nama = " ".join(nama.split())
@@ -156,7 +148,6 @@ def cek_uang(teks):
 
 
 def cek_kode(kode, sumber, label, pesan_tidak_ada=None):
-    """Kode harus ada di dictionary sumber. Mengembalikan kode (huruf besar)."""
     kode = kode.strip().upper()
     if kode == "":
         raise ValueError(f"{label} tidak boleh kosong.")
@@ -166,7 +157,6 @@ def cek_kode(kode, sumber, label, pesan_tidak_ada=None):
 
 
 def cek_pendaftaran(kode_pasien, kode_dokter, hari):
-    """Aturan pendaftaran: dokter praktik di hari itu, tidak ganda, dan kuota per tanggal belum penuh."""
     if kode_pasien not in data.data_pasien:
         raise ValueError("Pasien belum terdaftar.")
     if kode_dokter not in data.data_dokter:

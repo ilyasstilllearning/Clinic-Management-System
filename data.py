@@ -4,10 +4,8 @@ from pathlib import Path
 
 FILE = Path(__file__).with_name("database.json")
 
-# tuple: data tetap yang tidak diubah
-BATAS_DISKON = (5, 60)  # anak <= 5 tahun, lansia >= 60 tahun
+BATAS_DISKON = (5, 60)
 NAMA_HARI = ("Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu")
-# float: persentase diskon
 PERSEN_DISKON = 0.2
 
 DATA_AWAL = {
@@ -31,7 +29,6 @@ def _tulis(isi):
 
 
 def muat():
-    """Baca database.json. Jika belum ada dibuat baru; jika rusak dicadangkan lalu direset."""
     if not FILE.exists():
         _tulis(DATA_AWAL)
     try:
@@ -66,26 +63,22 @@ def simpan():
 
 
 def buat_kode(awalan, daftar_kode, lebar=3):
-    """Kode berikutnya = angka terbesar yang ada + 1 (contoh P004 -> P005)."""
     angka = [int(k[len(awalan):]) for k in daftar_kode if k[len(awalan):].isdigit()]
     return f"{awalan}{max(angka, default=0) + 1:0{lebar}d}"
 
 
 def kode_pasien_baru():
-    """Cek juga kode di riwayat pemeriksaan agar kode pasien yang sudah dihapus tidak dipakai ulang."""
     terpakai = list(data_pasien) + [pm["kode_pasien"] for pm in data_pemeriksaan]
     return buat_kode("P", terpakai)
 
 
 def tanggal_praktik(hari):
-    """Tanggal terdekat (hari ini atau sesudahnya) yang jatuh pada nama hari tersebut."""
     hari_ini = date.today()
     selisih = (NAMA_HARI.index(hari) - hari_ini.weekday()) % 7
     return (hari_ini + timedelta(days=selisih)).isoformat()
 
 
 def hitung_diskon(umur, tarif):
-    """Diskon 20% untuk anak (<= 5 tahun) dan lansia (>= 60 tahun). Mengembalikan (diskon, total)."""
     batas_anak, batas_lansia = BATAS_DISKON
     diskon = round(tarif * PERSEN_DISKON) if umur <= batas_anak or umur >= batas_lansia else 0
     return diskon, tarif - diskon

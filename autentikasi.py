@@ -19,7 +19,6 @@ def login_user(nama, sandi):
     nama = nama.strip().lower()
     if nama == "" or sandi == "":
         raise ValueError("Username dan Password tidak boleh kosong!")
-    # cari pasien yang username dan password-nya cocok
     for kode, p in data.data_pasien.items():
         if p["username"].lower() == nama and p["password"] == sandi:
             return kode
@@ -27,7 +26,6 @@ def login_user(nama, sandi):
 
 
 def masuk(judul_login, cek_login):
-    """Minta username & password maksimal 3 kali. Mengembalikan hasil cek_login, atau None jika gagal."""
     judul(judul_login)
     try:
         for sisa in range(MAKS_PERCOBAAN - 1, -1, -1):

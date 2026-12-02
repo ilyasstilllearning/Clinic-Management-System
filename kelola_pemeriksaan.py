@@ -17,7 +17,6 @@ def tabel_pemeriksaan(daftar):
     tabel.add_column("Status", justify="center")
 
     for pm in daftar:
-        # pasien yang sudah dihapus tetap tampil sebagai "(dihapus)"
         pasien = data_pasien.get(pm["kode_pasien"], {}).get("nama", "(dihapus)")
         dokter = data_dokter[pm["kode_dokter"]]["nama"]
         if pm["lunas"]:

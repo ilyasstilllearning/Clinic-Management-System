@@ -29,5 +29,5 @@ def menu_user(kode_pasien):
             user.daftar_periksa(kode_pasien)
         elif pilihan == 3:
             user.riwayat_pembayaran(kode_pasien)
-        else:  # 4 atau Ctrl+C
+        else:
             return

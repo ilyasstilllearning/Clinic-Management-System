@@ -37,7 +37,7 @@ def menu_utama():
         elif pilihan == 3:
             registrasi()
 
-        else:  # 4 atau Ctrl+C
+        else:
             print("Terima kasih telah menggunakan program ini.")
             return
 

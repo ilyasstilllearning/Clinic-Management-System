@@ -10,7 +10,6 @@ def rekapitulasi():
         belum = [pm for pm in data_pemeriksaan if not pm["lunas"]]
         pendapatan = sum(pm["total"] for pm in lunas)
         tagihan = sum(pm["total"] for pm in belum)
-        # float: rata-rata total per pemeriksaan
         rata = sum(pm["total"] for pm in data_pemeriksaan) / len(data_pemeriksaan) if data_pemeriksaan else 0.0
         spesialis = sorted({d["spesialis"] for d in data_dokter.values()})
 
@@ -26,7 +25,6 @@ def rekapitulasi():
         tabel.add_row("Rata-rata biaya per pemeriksaan", rupiah(rata))
         tabel.add_row("Spesialisasi tersedia", ", ".join(spesialis))
 
-        # hitung jumlah pemeriksaan tiap dokter
         hitung = Counter(data_dokter[pm["kode_dokter"]]["nama"] for pm in data_pemeriksaan)
         tabel_per_dokter = table_util("Pemeriksaan Per Dokter")
         tabel_per_dokter.add_column("Dokter")

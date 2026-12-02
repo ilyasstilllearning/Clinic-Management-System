@@ -27,7 +27,6 @@ def rupiah(nilai):
 
 
 def tunggu(pesan="\nTekan Enter untuk kembali..."):
-    """Jeda sampai Enter. Ctrl+C di sini diabaikan supaya program tidak crash."""
     try:
         input(pesan)
     except (KeyboardInterrupt, EOFError):
@@ -35,7 +34,6 @@ def tunggu(pesan="\nTekan Enter untuk kembali..."):
 
 
 def pilih(pesan, pilihan, **opsi):
-    """Menu pilihan panah. Mengembalikan None jika dibatalkan dengan Ctrl+C."""
     try:
         return inquirer.select(message=pesan, choices=pilihan, **opsi).execute()
     except KeyboardInterrupt:

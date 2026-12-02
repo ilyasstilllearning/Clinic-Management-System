@@ -40,5 +40,5 @@ def menu_admin():
             bayar_pemeriksaan()
         elif pilihan == 6:
             rekapitulasi()
-        else:  # 7 atau Ctrl+C
+        else:
             break

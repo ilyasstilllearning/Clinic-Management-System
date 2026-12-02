@@ -18,7 +18,6 @@ def proses_bayar(pm):
 def bayar_pemeriksaan():
     judul("PEMBAYARAN")
     try:
-        # hanya tagihan yang belum lunas, dengan kunci ID agar mudah dicari
         belum = {pm["id"]: pm for pm in data_pemeriksaan if not pm["lunas"]}
         if not belum:
             raise ValueError("Tidak ada tagihan yang belum lunas.")

@@ -31,7 +31,7 @@ def tampilan_kelola_pasien():
             hapus_pasien()
         elif pilihan == 5:
             cari_pasien()
-        else:  # 6 atau Ctrl+C
+        else:
             return
 
 

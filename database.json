@@ -3,7 +3,15 @@
         "username": "admin",
         "password": "admin123"
     },
-    "pasien": {},
+    "pasien": {
+        "P002": {
+            "nama": "Falih",
+            "umur": 19,
+            "keluhan": "Sakit Perut",
+            "username": "falih",
+            "password": "!Falih123"
+        }
+    },
     "dokter": {
         "D1": {
             "nama": "dr. Sari",
@@ -46,6 +54,17 @@
             "diskon": 0,
             "total": 50000,
             "lunas": true
+        },
+        {
+            "id": "PM002",
+            "kode_pasien": "P002",
+            "kode_dokter": "D2",
+            "hari": "Kamis",
+            "tanggal": "2026-12-03",
+            "biaya": 75000,
+            "diskon": 0,
+            "total": 75000,
+            "lunas": false
         }
     ]
 }
