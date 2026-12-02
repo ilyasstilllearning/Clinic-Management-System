@@ -1,0 +1,520 @@
+<mxfile host="Electron" pages="4">
+  <diagram id="menu" name="Menu">
+    <mxGraphModel dx="1918" dy="1410" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="210" pageHeight="297" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="menu-n1" parent="1" style="strokeWidth=1;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;" value="Mulai" vertex="1">
+          <mxGeometry height="60" width="100" x="350" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n2" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;" value="Menu Utama&lt;br&gt;1. Login Admin&lt;br&gt;2. Login Pasien&lt;br&gt;3. Register&lt;br&gt;4. Keluar" vertex="1">
+          <mxGeometry height="92" width="250" x="275" y="164" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n3" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=offPageConnector;rounded=0;size=0.5;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="70" width="80" x="90" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n4" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=11;" value="Menu Utama" vertex="1">
+          <mxGeometry height="34" width="80" x="90" y="181" as="geometry" />
+        </mxCell>
+        <mxCell id="72rJpPWJmo3ym9eNQ3Su-2" edge="1" parent="1" source="menu-n5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="menu-n2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n5" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;direction=south;" value="A" vertex="1">
+          <mxGeometry height="50" width="50" x="630" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n6" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;" value="Masukkan Pilihan" vertex="1">
+          <mxGeometry height="60" width="130" x="335" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n7" edge="1" parent="1" source="menu-n1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="menu-n2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n8" edge="1" parent="1" source="menu-n3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="menu-n2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n10" edge="1" parent="1" source="menu-n2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="menu-n6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n11" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Pilih == 1" vertex="1">
+          <mxGeometry height="90" width="90" x="355" y="465" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n12" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;" value="Masukkan Username Admin Dan Password" vertex="1">
+          <mxGeometry height="70" width="220" x="530" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n13" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Username Dan Password Benar?" vertex="1">
+          <mxGeometry height="100" width="140" x="835" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n14" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=offPageConnector;rounded=0;size=0.5;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="70" width="80" x="1060" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n15" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=11;" value="Menu Admin" vertex="1">
+          <mxGeometry height="34" width="80" x="1060" y="481" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n16" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;" value="Tampilkan Login Gagal" vertex="1">
+          <mxGeometry height="60" width="150" x="830" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n17" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;direction=south;" value="A" vertex="1">
+          <mxGeometry height="50" width="50" x="1075" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n18" edge="1" parent="1" source="menu-n11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="menu-n12" value="True">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n19" edge="1" parent="1" source="menu-n12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="menu-n13" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n20" edge="1" parent="1" source="menu-n13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="menu-n14" value="True">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n21" edge="1" parent="1" source="menu-n13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="menu-n16" value="False">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n22" edge="1" parent="1" source="menu-n16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" value="">
+          <mxGeometry relative="1" x="0.04" as="geometry">
+            <mxPoint x="1070" y="660" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="menu-n23" edge="1" parent="1" source="menu-n6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="menu-n11" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n24" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Pilih == 2" vertex="1">
+          <mxGeometry height="90" width="90" x="355" y="765" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n25" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;" value="Masukkan Username Pasien Dan Password" vertex="1">
+          <mxGeometry height="70" width="220" x="530" y="775" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n26" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Username Dan Password Benar?" vertex="1">
+          <mxGeometry height="100" width="140" x="835" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n27" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=offPageConnector;rounded=0;size=0.5;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="70" width="80" x="1075" y="775" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n28" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=11;" value="Menu Pasien" vertex="1">
+          <mxGeometry height="34" width="80" x="1075" y="781" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n29" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;" value="Tampilkan Login Gagal" vertex="1">
+          <mxGeometry height="60" width="150" x="830" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n30" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;direction=south;" value="A" vertex="1">
+          <mxGeometry height="50" width="50" x="1075" y="935" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n31" edge="1" parent="1" source="menu-n24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="menu-n25" value="True">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n32" edge="1" parent="1" source="menu-n25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="menu-n26" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n33" edge="1" parent="1" source="menu-n26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="menu-n27" value="True">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n34" edge="1" parent="1" source="menu-n26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="menu-n29" value="False">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n35" edge="1" parent="1" source="menu-n29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="menu-n30" value="">
+          <mxGeometry relative="1" x="0.4857" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n36" edge="1" parent="1" source="menu-n11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="menu-n24" value="False">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n37" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Pilih == 3" vertex="1">
+          <mxGeometry height="90" width="90" x="355" y="1035" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n38" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=offPageConnector;rounded=0;size=0.5;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="70" width="80" x="600" y="1045" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n39" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=11;" value="Register" vertex="1">
+          <mxGeometry height="34" width="80" x="600" y="1051" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n40" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Pilih == 4" vertex="1">
+          <mxGeometry height="90" width="90" x="355" y="1205" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n41" parent="1" style="strokeWidth=1;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;" value="Selesai" vertex="1">
+          <mxGeometry height="60" width="100" x="590" y="1220" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n42" edge="1" parent="1" source="menu-n24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="menu-n37" value="False">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n43" edge="1" parent="1" source="menu-n37" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="menu-n38" value="True">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n44" edge="1" parent="1" source="menu-n37" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="menu-n40" value="False">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-n45" edge="1" parent="1" source="menu-n40" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="menu-n41" value="True">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="admin" name="Admin">
+    <mxGraphModel dx="2324" dy="1709" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="210" pageHeight="297" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="admin-n1" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=offPageConnector;rounded=0;size=0.5;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="70" width="80" x="260" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=11;" value="Menu Admin" vertex="1">
+          <mxGeometry height="34" width="80" x="260" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n3" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;" value="Menu Admin&lt;br&gt;1. Kelola Data Pasien&lt;br&gt;2. Lihat Dokter Dan Jadwal&lt;br&gt;3. Buat Pemeriksaan&lt;br&gt;4. Daftar Pemeriksaan&lt;br&gt;5. Pembayaran&lt;br&gt;6. Rekapitulasi&lt;br&gt;7. Logout" vertex="1">
+          <mxGeometry height="180" width="320" x="140" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="ZAbkGQAc80jtWQHL8rHG-1" edge="1" parent="1" source="admin-n4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="admin-n3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n4" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;direction=south;" value="B" vertex="1">
+          <mxGeometry height="50" width="50" x="565" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n5" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;" value="Masukkan Pilihan" vertex="1">
+          <mxGeometry height="60" width="130" x="235" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n6" edge="1" parent="1" source="admin-n1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="admin-n3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n8" edge="1" parent="1" source="admin-n3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="admin-n5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n9" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Pilih == 1" vertex="1">
+          <mxGeometry height="90" width="90" x="255" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n10" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="Kelola Data Pasien&lt;br&gt;(Tambah, Tampil + Urut, Ubah, Hapus, Cari)" vertex="1">
+          <mxGeometry height="80" width="240" x="435" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n11" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;direction=south;" value="B" vertex="1">
+          <mxGeometry height="50" width="50" x="765" y="605" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n12" edge="1" parent="1" source="admin-n5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="admin-n9" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n13" edge="1" parent="1" source="admin-n9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="admin-n10" value="True">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n14" edge="1" parent="1" source="admin-n10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" value="">
+          <mxGeometry relative="1" x="0.037" as="geometry">
+            <mxPoint x="760" y="630" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="admin-n15" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Pilih == 2" vertex="1">
+          <mxGeometry height="90" width="90" x="255" y="755" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n16" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;" value="Tampilkan Dokter Dan Jadwal Praktik" vertex="1">
+          <mxGeometry height="80" width="240" x="435" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n17" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;direction=south;" value="B" vertex="1">
+          <mxGeometry height="50" width="50" x="765" y="775" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n18" edge="1" parent="1" source="admin-n9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="admin-n15" value="False">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n19" edge="1" parent="1" source="admin-n15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="admin-n16" value="True">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n20" edge="1" parent="1" source="admin-n16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" value="">
+          <mxGeometry relative="1" x="-0.0105" as="geometry">
+            <mxPoint x="760" y="800" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="admin-n21" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Pilih == 3" vertex="1">
+          <mxGeometry height="90" width="90" x="255" y="925" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n22" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="Buat Pemeriksaan&lt;br&gt;(Pilih Pasien, Dokter, Hari, Cek Pendaftaran, Hitung Diskon)" vertex="1">
+          <mxGeometry height="80" width="240" x="435" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n23" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;direction=south;" value="B" vertex="1">
+          <mxGeometry height="50" width="50" x="765" y="945" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n24" edge="1" parent="1" source="admin-n15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="admin-n21" value="False">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n25" edge="1" parent="1" source="admin-n21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="admin-n22" value="True">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n26" edge="1" parent="1" source="admin-n22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="admin-n23" value="">
+          <mxGeometry relative="1" x="0.5556" as="geometry">
+            <Array as="points" />
+            <mxPoint x="750" y="945" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="admin-n27" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Pilih == 4" vertex="1">
+          <mxGeometry height="90" width="90" x="255" y="1095" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n28" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;" value="Tampilkan Daftar Pemeriksaan" vertex="1">
+          <mxGeometry height="80" width="240" x="435" y="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n29" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;direction=south;" value="B" vertex="1">
+          <mxGeometry height="50" width="50" x="765" y="1115" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n30" edge="1" parent="1" source="admin-n21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="admin-n27" value="False">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n31" edge="1" parent="1" source="admin-n27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="admin-n28" value="True">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n32" edge="1" parent="1" source="admin-n28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="admin-n29" value="">
+          <mxGeometry relative="1" x="-0.02" as="geometry">
+            <Array as="points" />
+            <mxPoint x="750" y="1150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="admin-n33" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Pilih == 5" vertex="1">
+          <mxGeometry height="90" width="90" x="255" y="1265" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n34" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="Pembayaran&lt;br&gt;(Pilih Tagihan, Input Uang, Ubah Status Lunas)" vertex="1">
+          <mxGeometry height="80" width="240" x="435" y="1270" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n35" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;direction=south;" value="B" vertex="1">
+          <mxGeometry height="50" width="50" x="765" y="1285" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n36" edge="1" parent="1" source="admin-n27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="admin-n33" value="False">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n37" edge="1" parent="1" source="admin-n33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="admin-n34" value="True">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n38" edge="1" parent="1" source="admin-n34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" value="">
+          <mxGeometry relative="1" x="0.037" as="geometry">
+            <mxPoint x="760" y="1310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="admin-n39" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Pilih == 6" vertex="1">
+          <mxGeometry height="90" width="90" x="255" y="1435" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n40" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="Lihat Rekapitulasi&lt;br&gt;(Pasien, Pemeriksaan, Pendapatan Dan Dokter)" vertex="1">
+          <mxGeometry height="80" width="240" x="435" y="1440" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n41" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;direction=south;" value="B" vertex="1">
+          <mxGeometry height="50" width="50" x="765" y="1455" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n42" edge="1" parent="1" source="admin-n33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="admin-n39" value="False">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n43" edge="1" parent="1" source="admin-n39" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="admin-n40" value="True">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n44" edge="1" parent="1" source="admin-n40" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" value="">
+          <mxGeometry relative="1" x="0.0244" as="geometry">
+            <mxPoint x="760" y="1480" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="admin-n45" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Pilih == 7" vertex="1">
+          <mxGeometry height="90" width="90" x="255" y="1605" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n46" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;" value="Tampilkan kembali ke Menu Utama" vertex="1">
+          <mxGeometry height="70" width="240" x="435" y="1615" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n47" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=offPageConnector;rounded=0;size=0.5;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="70" width="80" x="750" y="1615" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n48" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=11;" value="Menu Utama" vertex="1">
+          <mxGeometry height="34" width="80" x="750" y="1621" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n49" edge="1" parent="1" source="admin-n39" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="admin-n45" value="False">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n50" edge="1" parent="1" source="admin-n45" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="admin-n46" value="True">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-n51" edge="1" parent="1" source="admin-n46" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="admin-n47" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="pasien" name="Pasien">
+    <mxGraphModel dx="1598" dy="1175" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="210" pageHeight="297" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pasien-n1" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=offPageConnector;rounded=0;size=0.5;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="70" width="80" x="260" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="pasien-n2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=11;" value="Menu Pasien" vertex="1">
+          <mxGeometry height="34" width="80" x="260" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="pasien-n3" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;" value="Menu Pasien&lt;br&gt;1. Lihat Dokter Dan Jadwal&lt;br&gt;2. Daftar Periksa&lt;br&gt;3. Riwayat Dan Pembayaran&lt;br&gt;4. Logout" vertex="1">
+          <mxGeometry height="130" width="340" x="130" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="XYaDMusfLcNdUyCHmiH3-1" edge="1" parent="1" source="pasien-n4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="pasien-n3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pasien-n4" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;direction=south;" value="C" vertex="1">
+          <mxGeometry height="50" width="50" x="575" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="pasien-n5" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;" value="Masukkan Pilihan" vertex="1">
+          <mxGeometry height="60" width="130" x="235" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="pasien-n6" edge="1" parent="1" source="pasien-n1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="pasien-n3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pasien-n8" edge="1" parent="1" source="pasien-n3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="pasien-n5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pasien-n9" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Pilih == 1" vertex="1">
+          <mxGeometry height="90" width="90" x="255" y="525" as="geometry" />
+        </mxCell>
+        <mxCell id="pasien-n10" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;" value="Tampilkan Dokter Dan Jadwal Praktik" vertex="1">
+          <mxGeometry height="80" width="240" x="435" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="pasien-n11" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;direction=south;" value="C" vertex="1">
+          <mxGeometry height="50" width="50" x="765" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="pasien-n12" edge="1" parent="1" source="pasien-n5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="pasien-n9" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pasien-n13" edge="1" parent="1" source="pasien-n9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="pasien-n10" value="True">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pasien-n14" edge="1" parent="1" source="pasien-n10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="pasien-n11" value="">
+          <mxGeometry relative="1" x="0.16" as="geometry">
+            <mxPoint x="750" y="570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pasien-n15" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Pilih == 2" vertex="1">
+          <mxGeometry height="90" width="90" x="255" y="695" as="geometry" />
+        </mxCell>
+        <mxCell id="pasien-n16" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="Daftar Periksa&lt;br&gt;(Pilih Dokter, Pilih Hari, Cek Pendaftaran, Konfirmasi)" vertex="1">
+          <mxGeometry height="80" width="240" x="435" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="pasien-n17" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;direction=south;" value="C" vertex="1">
+          <mxGeometry height="50" width="50" x="765" y="715" as="geometry" />
+        </mxCell>
+        <mxCell id="pasien-n18" edge="1" parent="1" source="pasien-n9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="pasien-n15" value="False">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pasien-n19" edge="1" parent="1" source="pasien-n15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="pasien-n16" value="True">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pasien-n20" edge="1" parent="1" source="pasien-n16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" value="">
+          <mxGeometry relative="1" x="-0.1294" as="geometry">
+            <mxPoint x="760" y="740" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pasien-n21" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Pilih == 3" vertex="1">
+          <mxGeometry height="90" width="90" x="255" y="865" as="geometry" />
+        </mxCell>
+        <mxCell id="pasien-n22" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="Riwayat Dan Pembayaran&lt;br&gt;(Lihat Riwayat, Bayar Tagihan)" vertex="1">
+          <mxGeometry height="80" width="240" x="435" y="870" as="geometry" />
+        </mxCell>
+        <mxCell id="pasien-n23" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;direction=south;" value="C" vertex="1">
+          <mxGeometry height="50" width="50" x="765" y="885" as="geometry" />
+        </mxCell>
+        <mxCell id="pasien-n24" edge="1" parent="1" source="pasien-n15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="pasien-n21" value="False">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pasien-n25" edge="1" parent="1" source="pasien-n21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="pasien-n22" value="True">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pasien-n26" edge="1" parent="1" source="pasien-n22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="pasien-n23" value="">
+          <mxGeometry relative="1" x="-0.0667" as="geometry">
+            <mxPoint x="750" y="910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pasien-n27" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Pilih == 4" vertex="1">
+          <mxGeometry height="90" width="90" x="255" y="1035" as="geometry" />
+        </mxCell>
+        <mxCell id="pasien-n28" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=offPageConnector;rounded=0;size=0.5;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="70" width="80" x="515" y="1045" as="geometry" />
+        </mxCell>
+        <mxCell id="pasien-n29" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=11;" value="Menu Utama" vertex="1">
+          <mxGeometry height="34" width="80" x="515" y="1051" as="geometry" />
+        </mxCell>
+        <mxCell id="pasien-n30" edge="1" parent="1" source="pasien-n21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="pasien-n27" value="False">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pasien-n31" edge="1" parent="1" source="pasien-n27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="pasien-n28" value="True">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="register" name="Register">
+    <mxGraphModel dx="1322" dy="972" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="210" pageHeight="297" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="register-n1" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=offPageConnector;rounded=0;size=0.5;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="70" width="80" x="360" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="register-n2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=11;" value="Register" vertex="1">
+          <mxGeometry height="34" width="80" x="360" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="JBEiKQPUCVLRjmwUO15P-1" edge="1" parent="1" source="register-n3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="register-n4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="register-n3" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;direction=south;" value="A" vertex="1">
+          <mxGeometry height="50" width="50" x="105" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="register-n4" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;" value="Masukkan Nama, Umur, Keluhan,&lt;br&gt;Username Dan Password" vertex="1">
+          <mxGeometry height="80" width="300" x="250" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="register-n5" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Ada Input Kosong Atau Tidak Valid?" vertex="1">
+          <mxGeometry height="130" width="200" x="300" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="register-n6" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Username Sudah Ada?" vertex="1">
+          <mxGeometry height="110" width="160" x="320" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="register-n7" parent="1" style="whiteSpace=wrap;html=1;" value="Simpan Akun Pasien&lt;br&gt;(Kode Pasien Baru)" vertex="1">
+          <mxGeometry height="70" width="240" x="280" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="register-n8" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;" value="Tampilkan Register Berhasil" vertex="1">
+          <mxGeometry height="70" width="240" x="280" y="870" as="geometry" />
+        </mxCell>
+        <mxCell id="register-n9" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=offPageConnector;rounded=0;size=0.5;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="70" width="80" x="360" y="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="register-n10" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=11;" value="Menu Utama" vertex="1">
+          <mxGeometry height="34" width="80" x="360" y="1016" as="geometry" />
+        </mxCell>
+        <mxCell id="register-n11" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;" value="Tampilkan Pesan Error Input" vertex="1">
+          <mxGeometry height="60" width="200" x="600" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="register-n12" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;direction=south;" value="A" vertex="1">
+          <mxGeometry height="50" width="50" x="885" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="register-n13" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;" value="Tampilkan Username Sudah Dipakai" vertex="1">
+          <mxGeometry height="60" width="200" x="600" y="565" as="geometry" />
+        </mxCell>
+        <mxCell id="register-n14" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;direction=south;" value="A" vertex="1">
+          <mxGeometry height="50" width="50" x="885" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="register-n15" edge="1" parent="1" source="register-n1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="register-n4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="register-n17" edge="1" parent="1" source="register-n4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="register-n5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="register-n18" edge="1" parent="1" source="register-n5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="register-n6" value="False">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="register-n19" edge="1" parent="1" source="register-n5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="register-n11" value="True">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="register-n20" edge="1" parent="1" source="register-n11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.95;exitY=0.578;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitPerimeter=0;" value="">
+          <mxGeometry relative="1" x="-0.3909" as="geometry">
+            <Array as="points">
+              <mxPoint x="790" y="395" />
+            </Array>
+            <mxPoint x="765" y="420" as="sourcePoint" />
+            <mxPoint x="885" y="395" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="register-n21" edge="1" parent="1" source="register-n6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="register-n7" value="False">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="register-n22" edge="1" parent="1" source="register-n6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="register-n13" value="True">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="register-n23" edge="1" parent="1" source="register-n13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="register-n14" value="">
+          <mxGeometry relative="1" x="-0.0526" as="geometry">
+            <mxPoint x="870" y="600" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="register-n24" edge="1" parent="1" source="register-n7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="register-n8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="register-n25" edge="1" parent="1" source="register-n8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="register-n9" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
